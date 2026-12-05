@@ -1,5 +1,5 @@
 {
-	"name": "PostgreSqlTable1",
+	"name": "ds_postgresql_table",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_postgresql",

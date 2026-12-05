@@ -25,7 +25,7 @@
 						"partitionOption": "None"
 					},
 					"dataset": {
-						"referenceName": "AzureSqlTable1",
+						"referenceName": "ds_azure_sql_table",
 						"type": "DatasetReference"
 					},
 					"firstRowOnly": false

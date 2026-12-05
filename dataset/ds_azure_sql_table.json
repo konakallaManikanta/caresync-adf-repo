@@ -1,5 +1,5 @@
 {
-	"name": "AzureSqlTable1",
+	"name": "ds_azure_sql_table",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_azuresqldatabase",

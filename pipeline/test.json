@@ -41,13 +41,13 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "PostgreSqlTable1",
+						"referenceName": "ds_postgresql_table",
 						"type": "DatasetReference"
 					}
 				],
 				"outputs": [
 					{
-						"referenceName": "Parquet1",
+						"referenceName": "ds_adls_parquet",
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "landing",
