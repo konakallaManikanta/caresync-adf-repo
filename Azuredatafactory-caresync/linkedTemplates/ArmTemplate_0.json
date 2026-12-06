@@ -304,7 +304,7 @@
 							"source": {
 								"type": "PostgreSqlV2Source",
 								"query": {
-									"value": "select * from public.@{activity('Read Table Details').output.firstRow.source_table_name}\n\n@{\n    if(equals(activity('Read Table Details').output.firstRow.load_type,'Full'),\n    '' ,\n    concat('where ',activity('Read Table Details').output.firstRow.watermark_column,' > ','''',variables('watermark_value'),''''))\n}",
+									"value": "select * from public.@{activity('Read Table Details').output.firstRow.source_table_name}\n@{\n    if(equals(activity('Read Table Details').output.firstRow.load_type,'Full'),\n    '' ,\n    concat('where ',activity('Read Table Details').output.firstRow.watermark_column,' > ','''',variables('watermark_value'),''''))\n}",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00"
@@ -872,7 +872,7 @@
 					},
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "a6"
+						"defaultValue": "a7"
 					}
 				},
 				"variables": {
