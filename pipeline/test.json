@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "Copy data1",
+				"description": "this is for testing",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
