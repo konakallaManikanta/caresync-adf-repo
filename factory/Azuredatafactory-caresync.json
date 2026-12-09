@@ -1,0 +1,12 @@
+{
+	"name": "Azuredatafactory-caresync",
+	"properties": {
+		"globalParameters": {
+			"email_receipients": {
+				"type": "string",
+				"value": "konakallamanikanta5@gmail.com"
+			}
+		}
+	},
+	"location": "centralindia"
+}
