@@ -92,7 +92,7 @@
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
+					"retry": 2,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
@@ -151,7 +151,41 @@
 				"typeProperties": {
 					"variableName": "email_body",
 					"value": {
-						"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email_receipients\":\"{pipeline().globalParameters.email_receipients}\",\n\"body_header\":\"{variables('body_header')}\",\n\"body_footer\":\"{variables('body_footer')}\",\n\"status_table\":activity('Read all Tables Status').output.value\n}",
+						"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email_receipients\":\"@{pipeline().globalParameters.email_receipients}\",\n\"body_header\":\"@{variables('body_header')}\",\n\"body_footer\":\"@{variables('body_footer')}\",\n\"status_table\":@{activity('Read all Tables Status').output.value}\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Send email",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Prepare email body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": {
+						"value": "@pipeline().globalParameters.logic_apps_url",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "@variables('email_body')",
 						"type": "Expression"
 					}
 				}
